@@ -1,17 +1,24 @@
 ---
 // <Section title="…" lead="…">…</Section> — a titled block of prose inside a guide .mdx.
+// `end` moves it below the route and item table (the page is a flex column, see .wrap).
 interface Props {
   title: string;
   lead?: string;
+  end?: boolean;
+  id?: string; // anchor, so a stop can link here: [text](#id)
 }
 
-const { title, lead } = Astro.props;
+const { title, lead, end = false, id } = Astro.props;
 ---
 
-<section>
+<section id={id} class:list={[{ end }]}>
   <div class="section-head">
     <h2>{title}</h2>
     {lead && <p>{lead}</p>}
   </div>
   <slot />
 </section>
+
+<style>
+  .end { order: 1; }
+</style>

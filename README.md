@@ -96,6 +96,8 @@ Free prose goes here, shown between the summary and the route. These components 
     <Card title="Tip">Text…</Card>
   </Cards>
 </Section>
+
+<Section title="Extras" end>…</Section>                     (end: shown after the route and items)
 ```
 
 Rules the build enforces:

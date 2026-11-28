@@ -14,4 +14,11 @@
     border-radius: var(--radius);
     overflow: hidden;
   }
+  /* Four cards would leave a 3 + 1 row with an empty gap: use 2 × 2 instead. */
+  .cards:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (max-width: 560px) {
+    .cards:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; }
+  }
 </style>

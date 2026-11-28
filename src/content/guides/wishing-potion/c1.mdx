@@ -1,7 +1,7 @@
 ---
 title: Wishing Potion Run Sheet
 subtitle: 'The shortest loop to Amulet: Heart of Paagrio'
-description: 'A route for the Lineage 2 C1 quest The Wishing Potion, aimed at Amulet: Heart of Paagrio for Overlords. One loop of eight hunts per potion.'
+description: 'A route for the Lineage 2 C1 quest The Wishing Potion, aimed at Amulet: Heart of Paagrio for Overlords. One loop of eight ingredients per potion.'
 eyebrow: Heart of Paagrio
 chronicles: { from: c1, to: c1 }
 testedOn: L2Reborn Legacy
@@ -15,12 +15,12 @@ summary:
   points:
     - { label: Only source, text: '**Amulet: Heart of Paagrio** comes only from the Wisdom wish — about 1 potion in 30.' }
     - { label: One set, text: 'Each ingredient drops only while you have none of it, so every potion is one full loop.' }
-    - { label: The loop, text: 'Cruma → Windy Hill → Wasteland → Tanor Canyon → Breka''s Stronghold & Gorgon Flower Garden → Ivory Tower.' }
-    - { label: Recipes, text: 'Talk to Matild for new recipes right after each wish — the tree is only for the first potion.' }
+    - { label: The loop, text: 'Giran → Breka''s & Gorgon Flower Garden → Tanor Canyon → Wasteland → Orc Barracks → Cruma → Ivory Tower.' }
+    - { label: Tree once, text: '**Kill the Secret Keeper Tree only for your first potion.** After that, Matild gives new recipes herself.' }
 
 phases:
   - title: Recipes
-    note: only for your first potion
+    note: first potion only — skip on every repeat
     stops:
       - id: matild-start
         where: Ivory Tower, northeast of the tower
@@ -48,24 +48,34 @@ phases:
         get: [Potion Recipe 1, Potion Recipe 2]
 
   - title: Eight ingredients
-    note: one loop per potion, west first, then east
+    note: east first, then west — one loop per potion
     stops:
-      - id: cruma
-        where: Cruma Marshlands, western edge
-        who: Horror Mist Ripper
+      - id: to-giran
+        where: Ivory Tower → Giran
+        act: move
+        text:
+          - "SoE to Oren. Run into Giran territory and SoE again — now it takes you to Giran."
+
+      - id: brekas-gorgon
+        where: "Breka's Stronghold & Gorgon Flower Garden"
+        who: Amber Basilisk, Turak Bugbear & Turak Bugbear Warrior
         act: hunt
         text:
-          - "They live mostly on the western outskirts of the swamp. Then head west to Windy Hill."
-        get: [Horror Ectoplasm]
+          - "Leave Giran on the east side, towards Giran Castle. Two ingredients almost next to each other: basilisks around Breka's for the scale, bugbears in the garden for the blood. Kill whichever you meet until you have both."
+          - "On the way there is a clearing with Silenos. Kill them for the horn now, or leave them for the next stop. Then walk back to Giran."
+        get: [Amber Scale, Bugbear Blood]
         group: own last hit
 
-      - id: windy-hill
-        where: Windy Hill, near the Orc Barracks
-        who: Whispering Wind
+      - id: tanor-canyon
+        where: South of Giran, on the way to Tanor Canyon
+        who: Glass Jaguar & Silenos
         act: hunt
         text:
-          - "The same spot as the first Abyssal Jewel in the Antharas quest. Then head south to the Wasteland."
-        get: [Wind Soulstone]
+          - "Leave Giran by the south gate. Kill jaguars for the eye and Silenos for the horn on the way to Tanor Canyon, among the Delu Lizardmen, until you have both."
+          - "SoE in Tanor Canyon — it takes you to Dion."
+        warn:
+          - "**Type /loc before the SoE.** If it still shows Giran, run further into Tanor Canyon — otherwise the scroll takes you back to Giran."
+        get: [Glass Eye, "Sileno's Horn"]
         group: own last hit
 
       - id: wasteland
@@ -73,27 +83,31 @@ phases:
         who: Ant Soldier, Ant Warrior Captain, Tyrant & Tyrant Kingpin
         act: hunt
         text:
-          - "Two ingredients in one zone: ants for the aphid, tyrants for the chitin. Kill whichever you meet until you have both. Then head east to Tanor Canyon."
+          - "Run from Dion to the Wasteland. Two ingredients in one zone: ants for the aphid, tyrants for the chitin. Kill whichever you meet until you have both."
+          - "Then run on into Gludin territory and SoE to Gludin."
         get: [Ant Soldier Aphid, "Tyrant's Chitin"]
         group: own last hit
 
-      - id: tanor-canyon
-        where: Tanor Canyon & the shore by Giran Harbor
-        who: Glass Jaguar & Silenos
+      - id: windy-hill
+        where: Windy Hill, near the Orc Barracks
+        who: Whispering Wind
         act: hunt
         text:
-          - "Two ingredients in one area, among the Delu Lizardmen: jaguars for the eye, Silenos for the horn. Kill whichever you meet until you have both. Then go on to Giran and north to Breka's Stronghold."
-        get: [Glass Eye, "Sileno's Horn"]
+          - "Run from Gludin to the Orc Barracks. The same spot as the first Abyssal Jewel in the Antharas quest."
+          - "Then SoE to Gludin, or run towards the Ruins of Agony into Gludio territory and SoE to Gludio."
+        get: [Wind Soulstone]
         group: own last hit
 
-      - id: brekas-gorgon
-        where: "Breka's Stronghold & Gorgon Flower Garden"
-        who: Amber Basilisk, Turak Bugbear & Turak Bugbear Warrior
+      - id: cruma
+        where: Cruma Marshlands, western edge
+        who: Horror Mist Ripper
         act: hunt
         text:
-          - "Two ingredients almost next to each other: basilisks around Breka's for the scale, bugbears in the garden for the blood. Kill whichever you meet until you have both."
-          - "Last ingredients. SoE to Giran and travel back to the Ivory Tower."
-        get: [Amber Scale, Bugbear Blood]
+          - "Run to the Cruma Marshlands. The rippers live mostly on the western outskirts of the swamp."
+          - "Last ingredient. Run to the Partisan's Hideaway: on its northwest side a passage leads through the mountains to the Death Pass, in Oren territory. SoE to Oren and run to the Ivory Tower."
+        warn:
+          - "**Type /loc before the SoE.** If it does not show Oren yet, keep running towards the Death Pass."
+        get: [Horror Ectoplasm]
         group: own last hit
 
   - title: The wish
@@ -115,22 +129,23 @@ phases:
         text:
           - "Make the wish at Matild. She takes one wish at a time — if another player is wishing, wait a few seconds. The result comes about 10 seconds later: **Spellbook: Ice Bolt**, **Spellbook: Battle Heal**, or a **Wisdom Chest** next to Matild, 1 in 3 each."
           - "Talk to the chest: 1 in 10 gives the amulet, 1 in 5 gives both spellbooks, otherwise only advice. Only a player who wished for Wisdom can open it."
+          - "[See what the other wishes give →](#wishes)"
         do:
-          - "Wish for **Wisdom**. Afterwards talk to Matild again for **new recipes** — your next loop starts at Cruma."
+          - "Wish for **Wisdom**. Afterwards talk to Matild again for **new recipes** — no tree needed. Your next loop starts with SoE to Oren."
         warn:
           - "**Talk to the Wisdom Chest within 2 minutes.** Then it disappears, and the wish is wasted."
         get: ["Amulet: Heart of Paagrio (1 in 30)"]
 
 items:
   - { item: Secret Book of Potion, from: 'Secret Keeper Tree *(first potion only)*', zone: Cruma Marshlands, to: Matild }
-  - { item: Horror Ectoplasm, from: Horror Mist Ripper, zone: Cruma Marshlands, to: Matild }
-  - { item: Wind Soulstone, from: Whispering Wind, zone: Windy Hill, to: Matild }
-  - { item: Ant Soldier Aphid, from: 'Ant Soldier, Ant Warrior Captain', zone: Wasteland / Ant Nest, to: Matild }
-  - { item: "Tyrant's Chitin", from: 'Tyrant, Tyrant Kingpin', zone: Wasteland / Ant Nest, to: Matild }
-  - { item: Glass Eye, from: Glass Jaguar, zone: Tanor Canyon / Giran Harbor shore, to: Matild }
-  - { item: "Sileno's Horn", from: Silenos, zone: Tanor Canyon / Giran Harbor shore, to: Matild }
   - { item: Amber Scale, from: Amber Basilisk, zone: "Breka's Stronghold", to: Matild }
   - { item: Bugbear Blood, from: 'Turak Bugbear, Turak Bugbear Warrior', zone: Gorgon Flower Garden, to: Matild }
+  - { item: Glass Eye, from: Glass Jaguar, zone: South of Giran / Tanor Canyon, to: Matild }
+  - { item: "Sileno's Horn", from: Silenos, zone: South of Giran / Tanor Canyon, to: Matild }
+  - { item: Ant Soldier Aphid, from: 'Ant Soldier, Ant Warrior Captain', zone: Wasteland / Ant Nest, to: Matild }
+  - { item: "Tyrant's Chitin", from: 'Tyrant, Tyrant Kingpin', zone: Wasteland / Ant Nest, to: Matild }
+  - { item: Wind Soulstone, from: Whispering Wind, zone: 'Windy Hill, Orc Barracks', to: Matild }
+  - { item: Horror Ectoplasm, from: Horror Mist Ripper, zone: Cruma Marshlands, to: Matild }
 
 sources:
   - { label: lineage2wiki.org quest 334, url: 'https://lineage2wiki.org/c1/quest/334/the-wishing-potion/' }
@@ -142,11 +157,38 @@ sources:
 
 <Section title="Before you start" lead="Two things that change the loop.">
   <Cards>
-    <Card title="Scrolls of Escape">
-      C1 has very few teleports, so you run between zones. Carry several SoE: at least one after Windy Hill and one after the Gorgon Flower Garden.
+    <Card title="6 SoE per loop">
+      C1 has very few teleports, so you run and use Scrolls of Escape. A SoE takes you to the town of the territory you stand in — that is why the route often runs across a border first and then uses the scroll. Type **/loc** before each SoE to check which town it is.
     </Card>
     <Card title="Level 35+">
       The quest starts at 30, but ants and tyrants are level 35–36 and the Turak Bugbear Warrior is 33. The Secret Keeper Tree is 47 but not aggressive.
+    </Card>
+  </Cards>
+</Section>
+
+<Section id="wishes" title="All four wishes" lead="Each wish uses one potion, and its result is picked at random. Only Wisdom can give the amulet." end>
+  <Cards>
+    <Card title="Wisdom">
+      **1 in 3 each:** Spellbook: Ice Bolt, Spellbook: Battle Heal, or the **Wisdom Chest**.
+
+      **The chest:** 1 in 10 gives **Amulet: Heart of Paagrio**, 1 in 5 gives both spellbooks, otherwise only advice. Talk to it within 2 minutes.
+    </Card>
+    <Card title="Love">
+      **1 in 2: Fairy Rupina.** Talk to her within 2 minutes: 1 in 30 gives a **Necklace of Grace**, otherwise a Scroll of Escape.
+
+      **1 in 2: three Succubi of Seduction** attack you. Each kill with your last hit: 1 in 40 drops a Forbidden Love Scroll. Torai in the Death Pass buys it for 500,000 adena.
+    </Card>
+    <Card title="Money">
+      **1 in 3: 10,000 adena.**
+
+      **About 2 in 3: three Grima** attack you. Each kill with your last hit: 1 in 10 drops up to 9 Gold Bars, worth 5,000 adena each.
+
+      **1 in 300: the jackpot**, 1 to 10 million adena.
+    </Card>
+    <Card title="Royalty">
+      **1 in 3 each:** a Certificate of Royalty (500 adena) or an Ancient Crown (5 adena).
+
+      **1 in 3: Dark Lord Alexandro Sanches.** Kill him, and 1 in 2 he calls Bonaparterius, who calls Ramsebalius, who calls the **Great Demon King** — 1 in 2 at each step. The Demon King gives one Demon's piece (boots, gloves, stockings or tunic) 2 times in 5. That is about 1 wish in 60.
     </Card>
   </Cards>
 </Section>
